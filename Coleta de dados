@@ -1,0 +1,46 @@
+import json
+from datetime import datetime
+
+print("\n1. Dados locais de produtos:")
+produtos = [
+    {"id": 1, "nome": "notebook", "preco": 3500.00, "estoque": 42},
+    {"id": 2, "nome": "smartphone", "preco": 1999.90, "estoque": 87},
+    {"id": 3, "nome": "Tablet", "preco": 1299.00, "estoque": 15}
+]
+
+# Mostra os produtos em formato de tabela
+print(f"\n{'ID':<5}{'PRODUTO':<15}{'PREÇO':<15}{'ESTOQUE':<10}")
+print("-" * 45)
+for prod in produtos:
+    print(f"{prod['id']:<5}{prod['nome']:<15}R${prod['preco']:<12.2f}{prod['estoque']:<10}")
+
+# 2. Dados mockados de API (simulando resposta)
+print("\n2. Dados simulados de API:")
+dados_api = {
+    "usuario": "demo_user",
+    "ultimo_acesso": "2023-11-15",
+    "status": "ativo",
+    "tarefas_pendentes": 3
+}
+
+print("\n📌 Dados simulados:")
+for chave, valor in dados_api.items():
+    print(f"{chave.replace('_', ' ').title()}: {valor}")
+
+# 3. Salvando resultados
+print("\n3. Salvando dados coletados...")
+resultado = {
+    "produtos": produtos,
+    "dados_api": dados_api,
+    "metadata": {
+        "sistema": "Coletor Offline",
+        "versao": "1.0",
+        "data_geracao": "2023-11-15"
+    }
+}
+
+with open('dados_offline.json', 'w') as arquivo:
+    json.dump(resultado, arquivo, indent=2, ensure_ascii=False)
+
+print("✅ Arquivo 'dados_offline.json' criado com sucesso!")
+print("\n=== FIM DA EXECUÇÃO ===")
